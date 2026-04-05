@@ -46,9 +46,10 @@ class TrafficLightApp {
         this.setConnectionStatus('connecting');
 
         this.client = mqtt.connect(MQTT_BROKER_URL, {
+            protocolVersion: 4,     // MQTT 3.1.1 (mosquitto 1.4.15 doesn't support v5)
             reconnectPeriod: 1000,
             connectTimeout: 10000,
-            keepalive: 30,
+            keepalive: 60,
         });
 
         this.client.on('connect', () => {
