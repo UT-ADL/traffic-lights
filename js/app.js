@@ -49,7 +49,7 @@ class TrafficLightApp {
             protocolVersion: 4,     // MQTT 3.1.1 (mosquitto 1.4.15 doesn't support v5)
             reconnectPeriod: 1000,
             connectTimeout: 10000,
-            keepalive: 60,
+            keepalive: 0,           // disable; data stream proves liveness
         });
 
         this.client.on('connect', () => {
